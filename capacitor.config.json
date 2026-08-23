@@ -1,0 +1,14 @@
+{
+  "appId": "com.legends.footballauction",
+  "appName": "مزاد الأساطير",
+  "webDir": "public",
+  "server": {
+    "url": "http://10.0.2.2:3000",
+    "cleartext": true,
+    "androidScheme": "http"
+  },
+  "android": {
+    "backgroundColor": "#03080e",
+    "allowMixedContent": true
+  }
+}

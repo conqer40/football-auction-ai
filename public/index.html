@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#07130d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.json">
+  <title>مزاد أساطير الكرة · EA FC Pro Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Chakra+Petch:wght@600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=7">
+</head>
+<body class="fifa-theme">
+  <!-- خلفية الاستاد المتحركة والإضاءات النيون -->
+  <div class="stadium-ambient-bg">
+    <div class="spotlight-left"></div>
+    <div class="spotlight-right"></div>
+    <div class="pitch-lines-overlay"></div>
+  </div>
+
+  <!-- هيدر علوي زجاجي عائم (Floating Glass Navbar) -->
+  <header class="top-glass-nav">
+    <div class="nav-brand-box">
+      <div class="brand-logo-glow">⚽</div>
+      <div class="brand-text">
+        <h1 class="brand-title">مزاد أساطير الكرة</h1>
+        <span class="brand-badge">PRO CHAMPIONS EDITION</span>
+      </div>
+    </div>
+
+    <!-- مؤشرات الجولة والـ LAN -->
+    <div class="nav-status-cluster">
+      <div class="round-status-pill">
+        <span class="pill-dot live"></span>
+        <span>جولة <strong id="sidebarRoundNo">1</strong> / <span id="totalRoundsNav">11</span></span>
+      </div>
+
+      <div class="wifi-lan-pill" id="btnCopyLanUrl" title="انقر لنسخ رابط اللعب الجماعي عبر الواي فاي">
+        <span class="wifi-icon">📡</span>
+        <span id="lanUrlDisplay">جاري الاتصال...</span>
+      </div>
+    </div>
+
+    <!-- أزرار الإجراءات السريعة والصوت -->
+    <div class="nav-actions-group">
+      <button id="soundToggle" class="btn-glass-icon" title="كتم/تشغيل الصوت">
+        <span id="soundIcon">🔊</span>
+      </button>
+      <button id="btnOpenRules" class="btn-glass-pill">
+        <span>📋 القواعد</span>
+      </button>
+      <button id="btnOpenSetup" class="btn-glass-pill highlight">
+        <span>🎮 الأنماط والغرف</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- تنبيه الكيمياء والربط الحي (Live Synergy Alert) -->
+  <div id="liveSynergyAlert" class="synergy-floating-banner hidden">
+    <span class="synergy-spark">⚡</span>
+    <span id="liveSynergyText">ربط كيمياء محتمل بين نجوم الفريق!</span>
+  </div>
+
+  <!-- الساحة الرئيسية ثلاثية الأعمدة (Main 3-Column Arena) -->
+  <main class="arena-grid-layout">
+    
+    <!-- ==================== العمود الأيمن: فريق A (المدرب الأول / الأخضر النيون) ==================== -->
+    <section class="team-panel team-panel-a" id="panelTeamA">
+      <div class="team-card-header">
+        <div class="team-avatar-box">
+          <span class="team-icon">👑</span>
+          <div>
+            <h2 id="arenaNameA" class="team-title-name">محمد</h2>
+            <span class="team-role-tag">المضيف · الفريق الأخضر</span>
+          </div>
+        </div>
+        <div class="budget-vault-box">
+          <span class="vault-label">الميزانية الحالية</span>
+          <div class="vault-amount"><span id="arenaBalanceA">300</span> <small>M</small></div>
+        </div>
+      </div>
+
+      <!-- بطاقة المدرب التكتيكي لفريق A -->
+      <div class="coach-profile-card">
+        <div class="coach-badge-row">
+          <span class="coach-title">👔 المدير الفني</span>
+          <span id="coachRatingBadgeA" class="coach-rating-pill">⚡ 98</span>
+        </div>
+        <div class="coach-info-row">
+          <strong id="coachNameA" class="coach-name">Pep Guardiola</strong>
+          <span id="coachStarsA" class="coach-stars">★★★★★</span>
+        </div>
+        <p id="coachStyleA" class="coach-tactics-desc">تيكي تاكا واستحواذ هجومي كاسح</p>
+      </div>
+
+      <!-- كبسولة كيمياء الفريق A -->
+      <div class="chemistry-status-capsule">
+        <div class="chem-header">
+          <span>🧬 كيمياء التشكيلة</span>
+          <span id="chemBoostA" class="chem-boost-tag">+0 باور</span>
+        </div>
+        <div class="chem-bar-track">
+          <div class="chem-bar-fill a" style="width:0%;"></div>
+        </div>
+        <div class="chem-score-display"><strong id="chemValA">0</strong> / 33 كيمياء كاملة</div>
+      </div>
+
+      <!-- الملعب التكتيكي 2D لفريق A -->
+      <div class="tactical-pitch-card">
+        <div class="pitch-header">
+          <span>🏟️ تشكيلة <span id="pitchOwnerNameA">محمد</span></span>
+          <span class="formation-name">4-3-3 ATT</span>
+        </div>
+        <div class="pitch-2d-canvas" id="pitchSquadA"></div>
+      </div>
+
+      <!-- لوحة التحكم بالمزايدة لفريق A في النمط المحلي -->
+      <div class="team-local-bid-dock" id="localControlsA">
+        <div id="turnBadgeA" class="turn-indicator-badge my-turn">🟢 دورك الآن للمزايدة! (10s)</div>
+        <div class="quick-bid-btn-row">
+          <button class="btn-neon-action team-a btn-team-inc" data-team="A" data-add="5">+5M</button>
+          <button class="btn-neon-action team-a btn-team-inc" data-team="A" data-add="10">+10M</button>
+          <button class="btn-neon-action team-a btn-team-inc" data-team="A" data-add="25">+25M</button>
+        </div>
+        <button class="btn-neon-surrender btn-team-surrender" data-team="A">🏳️ انسحاب / استسلام</button>
+      </div>
+    </section>
+
+    <!-- ==================== العمود الأوسط: مسرح المزاد المركزي واللاعب المعروض ==================== -->
+    <section class="center-auction-stage">
+      
+      <!-- هيدر الجولة وساعة العد التنازلي الدائرية النيون -->
+      <div class="auction-turn-hud">
+        <div class="round-indicator-chip" id="arenaRoundTitle">الجولة 1 من 11 (GK)</div>
+
+        <div class="timer-orb-capsule" id="arenaTimerPill">
+          <span class="timer-orb-label" id="arenaTimerLabel">🟢 دور المزايدة:</span>
+          <div class="timer-countdown-display" id="arenaTimerVal">10</div>
+          <span class="timer-sec-unit">ثانية</span>
+        </div>
+      </div>
+
+      <!-- بطاقة فيفا الأسطورية ثلاثية الأبعاد (3D Holographic Player Card) -->
+      <div class="fifa-card-stage-container">
+        <div class="fifa-card fifa-card-gold" id="currentFifaCard">
+          <div class="card-hologram-glare"></div>
+          
+          <div class="card-top-row">
+            <div class="card-rating-block">
+              <span class="c-rating" id="arenaPlayerRating">94</span>
+              <span class="c-pos" id="arenaPlayerPos">ST</span>
+              <span class="c-flag" id="arenaPlayerFlag">🇵🇹</span>
+            </div>
+            <div class="card-player-portrait-box">
+              <img id="arenaPlayerImage" src="" alt="Player Portrait" />
+            </div>
+          </div>
+
+          <div class="card-name-band" id="arenaPlayerName">Cristiano Ronaldo</div>
+          <div class="card-club-band" id="arenaPlayerClub">Real Madrid / Al Nassr</div>
+          <div class="card-era-badge" id="arenaPlayerEra">2008-2023 · أسطورة العصر الذهبي</div>
+
+          <!-- إحصائيات فيفا الستة -->
+          <div class="card-stats-grid">
+            <div class="stat-col"><span class="stat-num" id="statPac">92</span><span class="stat-lbl">PAC</span></div>
+            <div class="stat-col"><span class="stat-num" id="statSho">95</span><span class="stat-lbl">SHO</span></div>
+            <div class="stat-col"><span class="stat-num" id="statPas">84</span><span class="stat-lbl">PAS</span></div>
+            <div class="stat-col"><span class="stat-num" id="statDri">90</span><span class="stat-lbl">DRI</span></div>
+            <div class="stat-col"><span class="stat-num" id="statDef">42</span><span class="stat-lbl">DEF</span></div>
+            <div class="stat-col"><span class="stat-num" id="statPhy">88</span><span class="stat-lbl">PHY</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- شريط معلومات المزاد والصفقة الحالية -->
+      <div class="live-bid-status-bar">
+        <div class="price-chip base">
+          <small>السعر المبدئي</small>
+          <strong><span id="initialPriceVal">5</span>M</strong>
+        </div>
+        <div class="price-chip highest">
+          <small>أعلى مزايدة حالية</small>
+          <strong><span id="currentHighestBid">5</span> <span class="currency">M</span></strong>
+        </div>
+        <div class="price-chip leader">
+          <small>صاحب أعلى عرض</small>
+          <strong id="currentHighestBidder">لم يزايد أحد</strong>
+        </div>
+      </div>
+
+      <!-- شريط كروت القدرات الخارقة التكتيكية (Power-ups Deck) -->
+      <div class="powerups-bar-deck" id="powerUpsBar">
+        <div class="powerups-deck-title">🃏 كروت القدرات التكتيكية الخارقة</div>
+        <div class="powerups-grid">
+          <button class="btn-powerup pwr-freeze" id="pwrFreeze" title="تجميد الخصم لـ 4 ثوانٍ">
+            <span class="pwr-icon">❄️</span>
+            <span class="pwr-name">تجميد</span>
+            <span class="pwr-count" id="countFreeze">1</span>
+          </button>
+          <button class="btn-powerup pwr-steal" id="pwrSteal" title="خطف اللاعب فوراً بسعر أساسي (5M)">
+            <span class="pwr-icon">🥷</span>
+            <span class="pwr-name">خطف</span>
+            <span class="pwr-count" id="countSteal">1</span>
+          </button>
+          <button class="btn-powerup pwr-cash" id="pwrCash" title="حقيبة تمويل فوري (+40M للميزانية)">
+            <span class="pwr-icon">💰</span>
+            <span class="pwr-name">+40M كاش</span>
+            <span class="pwr-count" id="countCash">1</span>
+          </button>
+          <button class="btn-powerup pwr-discount" id="pwrDiscount" title="درع خصم 50% من السعر النهائي">
+            <span class="pwr-icon">🛡️</span>
+            <span class="pwr-name">خصم 50%</span>
+            <span class="pwr-count" id="countDiscount">1</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- بانر إعلان حسم الصفقة (Round Result Banner) -->
+      <div id="roundResultBanner" class="round-result-callout hidden">
+        <h3 id="roundResultTitle">🎉 تم حسم الصفقة بنجاح!</h3>
+        <div id="roundResultDetails"></div>
+      </div>
+
+      <!-- تظهر وحدها بعد اكتمال التشكيلتين وقبل نتيجة المباراة -->
+      <div id="auctionCompleteStage" class="auction-complete-stage hidden" aria-live="polite">
+        <div class="complete-trophy">🏆</div>
+        <span class="complete-kicker">اكتملت التشكيلتان</span>
+        <h2>اختيار الأجهزة الفنية</h2>
+        <p>تم تعيين المدربين تلقائيًا بناءً على الرصيد المتبقي، وجارٍ بدء المباراة.</p>
+        <div class="final-coaches-grid">
+          <article class="final-coach-card team-a">
+            <small id="finalCoachTeamA">الفريق الأول</small>
+            <strong id="finalCoachNameA">—</strong>
+            <span id="finalCoachMetaA">—</span>
+          </article>
+          <div class="coach-vs">VS</div>
+          <article class="final-coach-card team-b">
+            <small id="finalCoachTeamB">الفريق الثاني</small>
+            <strong id="finalCoachNameB">—</strong>
+            <span id="finalCoachMetaB">—</span>
+          </article>
+        </div>
+        <div class="match-loading-line"><span></span></div>
+        <strong id="autoSimulationStatus">جارٍ تحليل التشكيلات ومحاكاة المباراة...</strong>
+      </div>
+
+      <!-- لوحة أزرار المزايدة الحية للمستخدم (Live Bidding Controls) -->
+      <div class="live-action-controls-dock" id="liveBidControls">
+        <div class="quick-bid-group">
+          <button class="btn-pro-bid btn-quick-inc" data-add="5">+5M</button>
+          <button class="btn-pro-bid btn-quick-inc" data-add="10">+10M</button>
+          <button class="btn-pro-bid btn-quick-inc" data-add="25">+25M</button>
+          <button class="btn-pro-bid btn-quick-inc gold" data-add="50">+50M 🔥</button>
+        </div>
+
+        <div class="custom-bid-row">
+          <input type="number" id="customBidInput" placeholder="أدخل مبلغ مخصص..." min="6" max="999" />
+          <button id="btnPlaceBid" class="btn-gold-action">⚡ تأكيد العرض</button>
+        </div>
+
+        <button id="btnSurrenderPass" class="btn-danger-pass">🏳️ استسلام / انسحاب من الصفقة</button>
+      </div>
+
+      <!-- زر محاكاة المباراة بعد اكتمال المزاد -->
+      <div class="simulation-launcher-deck">
+        <button id="btnStartSimulation" class="btn-start-match-cta">
+          <span class="cta-icon">⚽</span>
+          <span>محاكاة قمة المباراة بالذكاء الاصطناعي (Gemini AI)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== العمود الأيسر: فريق B / الذكاء الاصطناعي (الأزرق النيون) ==================== -->
+    <section class="team-panel team-panel-b" id="panelTeamB">
+      <div class="team-card-header">
+        <div class="team-avatar-box">
+          <span class="team-icon">🤖</span>
+          <div>
+            <h2 id="arenaNameB" class="team-title-name">الذكاء الاصطناعي</h2>
+            <span class="team-role-tag">المنافس · الفريق الأزرق</span>
+          </div>
+        </div>
+        <div class="budget-vault-box">
+          <span class="vault-label">الميزانية الحالية</span>
+          <div class="vault-amount"><span id="arenaBalanceB">300</span> <small>M</small></div>
+        </div>
+      </div>
+
+      <!-- بطاقة المدرب التكتيكي لفريق B -->
+      <div class="coach-profile-card">
+        <div class="coach-badge-row">
+          <span class="coach-title">👔 المدير الفني</span>
+          <span id="coachRatingBadgeB" class="coach-rating-pill blue">⚡ 97</span>
+        </div>
+        <div class="coach-info-row">
+          <strong id="coachNameB" class="coach-name">Carlo Ancelotti</strong>
+          <span id="coachStarsB" class="coach-stars">★★★★★</span>
+        </div>
+        <p id="coachStyleB" class="coach-tactics-desc">مرونة تكتيكية وهدوء الأبطال في المواعيد الكبرى</p>
+      </div>
+
+      <!-- كبسولة كيمياء الفريق B -->
+      <div class="chemistry-status-capsule">
+        <div class="chem-header">
+          <span>🧬 كيمياء التشكيلة</span>
+          <span id="chemBoostB" class="chem-boost-tag">+0 باور</span>
+        </div>
+        <div class="chem-bar-track">
+          <div class="chem-bar-fill b" style="width:0%;"></div>
+        </div>
+        <div class="chem-score-display"><strong id="chemValB">0</strong> / 33 كيمياء كاملة</div>
+      </div>
+
+      <!-- الملعب التكتيكي 2D لفريق B -->
+      <div class="tactical-pitch-card">
+        <div class="pitch-header">
+          <span>🏟️ تشكيلة <span id="pitchOwnerNameB">أحمد</span></span>
+          <span class="formation-name">4-3-3 ATT</span>
+        </div>
+        <div class="pitch-2d-canvas" id="pitchSquadB"></div>
+      </div>
+
+      <!-- لوحة التحكم بالمزايدة لفريق B في النمط المحلي -->
+      <div class="team-local-bid-dock" id="localControlsB">
+        <div id="turnBadgeB" class="turn-indicator-badge wait-turn">⏳ دور المنافس...</div>
+        <div class="quick-bid-btn-row">
+          <button class="btn-neon-action team-b btn-team-inc" data-team="B" data-add="5">+5M</button>
+          <button class="btn-neon-action team-b btn-team-inc" data-team="B" data-add="10">+10M</button>
+          <button class="btn-neon-action team-b btn-team-inc" data-team="B" data-add="25">+25M</button>
+        </div>
+        <button class="btn-neon-surrender btn-team-surrender" data-team="B">🏳️ انسحاب / استسلام</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- تنقل التطبيق على الهاتف: يبقي المزاد والفريقين على بُعد ضغطة واحدة -->
+  <nav class="mobile-game-nav" id="mobileGameNav" aria-label="التنقل داخل اللعبة">
+    <button class="mobile-nav-item" data-mobile-view="team-a" aria-label="عرض الفريق الأول">
+      <span class="mobile-nav-icon">🟢</span><span>فريقي</span>
+    </button>
+    <button class="mobile-nav-item active" data-mobile-view="auction" aria-label="عرض المزاد">
+      <span class="mobile-nav-gavel">⚡</span><span>المزاد</span>
+    </button>
+    <button class="mobile-nav-item" data-mobile-view="team-b" aria-label="عرض الفريق الثاني">
+      <span class="mobile-nav-icon">🔵</span><span>المنافس</span>
+    </button>
+  </nav>
+
+  <!-- ==================== اللوبي الرئيسي الشامل واختيار الأنماط (Full-Screen Game Hub) ==================== -->
+  <div id="setupModal" class="setup-overlay-modal">
+    <div class="lobby-hub-card">
+      <div class="lobby-hero-header">
+        <div class="stars-row">★ ★ ★ ★ ★</div>
+        <h2 class="lobby-title">مزاد أساطير كرة القدم</h2>
+        <p class="lobby-subtitle">اختر طور اللعبة المفضل وابدأ التنافس والتكتيك الرياضي الملحمي</p>
+      </div>
+
+      <!-- بطاقات الأنماط الأربعة التفاعلية -->
+      <div class="mode-selection-deck">
+        <div class="mode-hero-card active" id="tabSolo">
+          <div class="mode-badge">🤖 فردي</div>
+          <div class="mode-icon">🧠</div>
+          <h3>ضد الذكاء الاصطناعي</h3>
+          <p>واجه 4 روبوتات ذكية بشخصيات تكتيكية مختلفة</p>
+        </div>
+
+        <div class="mode-hero-card" id="tabLocal">
+          <div class="mode-badge">🎮 محلي</div>
+          <div class="mode-icon">👥</div>
+          <h3>لعب وجهاً لوجه</h3>
+          <p>تنافس مع صديقك على نفس الجهاز بالدور</p>
+        </div>
+
+        <div class="mode-hero-card" id="tabTournament">
+          <div class="mode-badge">🏆 بطولة</div>
+          <div class="mode-icon">🥇</div>
+          <h3>كأس الأساطير (3-8)</h3>
+          <p>خض دوري وبطولة إقصائية كاملة حتى رفع الكأس</p>
+        </div>
+
+        <div class="mode-hero-card" id="tabOnline">
+          <div class="mode-badge">🌐 أونلاين</div>
+          <div class="mode-icon">⚔️</div>
+          <h3>غرف شبكة وواي فاي</h3>
+          <p>أنشئ غرفة أو انضم لصديقك بكود خاص عبر الشبكة</p>
+        </div>
+      </div>
+
+      <!-- 1. إعدادات الفردي ضد الـ AI -->
+      <div id="soloPanel" class="mode-config-body">
+        <div class="setup-grid-form">
+          <label>اسمك (المدرب البشري)<input id="soloPlayerName" value="محمد" maxlength="15" /></label>
+          <label>شخصية الذكاء الاصطناعي
+            <select id="soloAiPersona">
+              <option value="shark" selected>🦈 القرش المالي (يرفع الأسعار بخبث ليستنزفك)</option>
+              <option value="tactician">🧠 البروفيسور التكتيكي (يركز على الكيمياء والتوازن)</option>
+              <option value="gambler">🎲 المقامر الهجومي (يزايد بجنون على الهجوم)</option>
+              <option value="wall">🛡️ الجدار الإيطالي (أولوية قصوى للحراسة والدفاع)</option>
+            </select>
+          </label>
+          <label>نظام التشكيلة
+            <select id="soloFormat">
+              <option value="11" selected>⚽ تشكيلة كاملة (11 لاعب - 4-3-3)</option>
+              <option value="5">⚡ مود خماسي سريع (5 لاعبين - صالات)</option>
+            </select>
+          </label>
+          <label>فئة ومصدر اللاعبين
+            <select id="soloCategory">
+              <option value="all" selected>🌍 عام (جميع نجوم وأساطير العالم)</option>
+              <option value="egyptian">🇪🇬 نجوم وأساطير مصر (الفراعنة والدوري)</option>
+              <option value="arab">🇸🇦🇲🇦🇩🇿 نجوم وأساطير العرب</option>
+              <option value="european">🇪🇺 نجوم وأساطير أوروبا</option>
+              <option value="legends">👑 أساطير كلاسيكية تاريخية (Legends)</option>
+            </select>
+          </label>
+          <label style="grid-column: 1 / -1;">ميزانية كل فريق
+            <select id="soloBudget">
+              <option value="150">150M (سريعة وتحدي)</option>
+              <option value="200">200M (تكتيكية)</option>
+              <option value="300" selected>300M (متوازنة ومثالية)</option>
+              <option value="500">500M (ميزانية مفتوحة 💸)</option>
+            </select>
+          </label>
+        </div>
+        <button id="btnStartSolo" class="btn-launch-mode-cta">🤖 دخول مواجهة الذكاء الاصطناعي</button>
+      </div>
+
+      <!-- 2. إعدادات النمط المحلي -->
+      <div id="localPanel" class="mode-config-body hidden">
+        <div class="setup-grid-form">
+          <label>اسم المدرب الأول (أخضر)<input id="localNameA" value="محمد" maxlength="15" /></label>
+          <label>اسم المدرب الثاني (أزرق)<input id="localNameB" value="أحمد" maxlength="15" /></label>
+          <label>نظام التشكيلة
+            <select id="localFormat">
+              <option value="11" selected>⚽ تشكيلة كاملة (11 لاعب - 4-3-3)</option>
+              <option value="5">⚡ مود خماسي سريع (5 لاعبين - صالات)</option>
+            </select>
+          </label>
+          <label>فئة ومصدر اللاعبين
+            <select id="localCategory">
+              <option value="all" selected>🌍 عام (جميع نجوم وأساطير العالم)</option>
+              <option value="egyptian">🇪🇬 نجوم وأساطير مصر</option>
+              <option value="arab">🇸🇦🇲🇦🇩🇿 نجوم وأساطير العرب</option>
+              <option value="european">🇪🇺 نجوم وأساطير أوروبا</option>
+              <option value="legends">👑 أساطير كلاسيكية تاريخية</option>
+            </select>
+          </label>
+          <label style="grid-column: 1 / -1;">ميزانية كل فريق
+            <select id="localBudget">
+              <option value="150">150M</option>
+              <option value="200">200M</option>
+              <option value="300" selected>300M</option>
+              <option value="500">500M</option>
+            </select>
+          </label>
+        </div>
+        <button id="btnStartLocal" class="btn-launch-mode-cta">⚽ بدء المزاد المحلي وجهاً لوجه</button>
+      </div>
+
+      <!-- 3. إعدادات طور البطولة والكأس -->
+      <div id="tournamentPanel" class="mode-config-body hidden">
+        <div class="setup-grid-form">
+          <label>اسم البطولة<input id="tourneyTitleInput" value="بطولة كأس أساطير العالم" maxlength="25" /></label>
+          <label>عدد المشاركين
+            <select id="tourneyParticipantsCount">
+              <option value="3">3 فرق (دوري ثلاثي + نهائي)</option>
+              <option value="4" selected>4 فرق (نصف نهائي + نهائي كلاسيكي)</option>
+              <option value="5">5 فرق (تصفيات + نصف نهائي + نهائي)</option>
+              <option value="6">6 فرق (مجموعتين + إقصائيات)</option>
+              <option value="8">8 فرق (دور ربع نهائي كامل -> نهائي)</option>
+            </select>
+          </label>
+          <label>اسم فريقك<input id="tourneyHumanName" value="محمد" maxlength="15" /></label>
+          <label>نظام التشكيلة
+            <select id="tourneyFormat">
+              <option value="11" selected>⚽ تشكيلة كاملة (11 لاعب)</option>
+              <option value="5">⚡ مود خماسي سريع (5 لاعبين)</option>
+            </select>
+          </label>
+          <label>فئة اللاعبين
+            <select id="tourneyCategory">
+              <option value="all" selected>🌍 عام (جميع النجوم)</option>
+              <option value="egyptian">🇪🇬 نجوم وأساطير مصر</option>
+              <option value="arab">🇸🇦🇲🇦🇩🇿 نجوم العرب</option>
+              <option value="european">🇪🇺 نجوم أوروبا</option>
+              <option value="legends">👑 أساطير كلاسيكية</option>
+            </select>
+          </label>
+          <label>الميزانية
+            <select id="tourneyBudget">
+              <option value="200">200M</option>
+              <option value="300" selected>300M</option>
+              <option value="500">500M</option>
+            </select>
+          </label>
+        </div>
+        <button id="btnStartTournament" class="btn-launch-mode-cta">🏆 إنشاء جدول البطولة وبدء المنافسات</button>
+      </div>
+
+      <!-- 4. إعدادات الغرف والأونلاين -->
+      <div id="onlinePanel" class="mode-config-body hidden">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+          <div class="online-box-card">
+            <h4 style="color:var(--team-green); margin-bottom:8px;">➕ إنشاء غرفة جديدة (Host)</h4>
+            <label>اسمك<input id="createHostName" value="محمد" maxlength="15" /></label>
+            <label style="margin-top:8px;">الميزانية
+              <select id="createBudget">
+                <option value="200">200M</option>
+                <option value="300" selected>300M</option>
+                <option value="500">500M</option>
+              </select>
+            </label>
+            <label style="margin-top:8px;">التشكيلة
+              <select id="createFormat">
+                <option value="11" selected>11 لاعب (كاملة)</option>
+                <option value="5">5 لاعبين (صالات)</option>
+              </select>
+            </label>
+            <label style="margin-top:8px;">فئة اللاعبين
+              <select id="createCategory">
+                <option value="all" selected>🌍 عام</option>
+                <option value="egyptian">🇪🇬 مصر</option>
+                <option value="arab">🇸🇦 العرب</option>
+                <option value="european">🇪🇺 أوروبا</option>
+                <option value="legends">👑 أساطير</option>
+              </select>
+            </label>
+            <button id="btnCreateRoom" class="btn-launch-mode-cta" style="margin-top:14px;">إنشاء الغرفة واستلام الكود</button>
+          </div>
+
+          <div class="online-box-card">
+            <h4 style="color:var(--team-blue); margin-bottom:8px;">🚪 دخول غرفة موجودة (Join)</h4>
+            <label>اسمك<input id="joinPlayerName" value="أحمد" maxlength="15" /></label>
+            <label style="margin-top:8px;">كود الغرفة<input id="joinRoomCode" placeholder="مثلاً: HGTK6" maxlength="8" style="text-transform:uppercase; font-family:var(--font-num); letter-spacing:3px; font-weight:bold;" /></label>
+            <button id="btnJoinRoom" class="btn-launch-mode-cta" style="margin-top:14px; background:#0e2940; border-color:#1c4b73;">دخول الغرفة الآن</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة محاكاة ونتيجة المباراة والتحليل الفني (Match Modal) ==================== -->
+  <div id="matchModal" class="setup-overlay-modal hidden" style="z-index:1100;">
+    <div class="match-result-content-box">
+      <div class="stars-row">★ ★ ★ ★ ★</div>
+      
+      <!-- بانر الفائز بالبطولة -->
+      <div id="modalWinnerBanner" class="match-winner-champion-banner">
+        <span class="winner-trophy-icon">🏆</span>
+        <div>
+          <span class="winner-tag-label">بطل المباراة والمزاد:</span>
+          <strong id="modalWinnerTitle" class="winner-headline">فوز محمد (3 - 2)</strong>
+        </div>
+      </div>
+
+      <!-- مواجهة المدربين -->
+      <div class="match-coaches-clash-bar">
+        <div>👔 مدرب <span id="modalTeamNameA" style="color:var(--team-green);">محمد</span>: <strong id="modalCoachNameA">Pep Guardiola (96)</strong></div>
+        <div class="vs-divider">VS</div>
+        <div>👔 مدرب <span id="modalTeamNameB" style="color:var(--team-blue);">أحمد</span>: <strong id="modalCoachNameB">Jürgen Klopp (93)</strong></div>
+      </div>
+
+      <!-- شاشة النتيجة العملاقة -->
+      <div class="big-score-scoreboard">
+        <div class="score-team-col">
+          <h3 id="modalScoreTeamAName" style="color:var(--team-green);">محمد</h3>
+          <div class="score-digit" id="modalScoreA">0</div>
+        </div>
+        <div class="score-colon">:</div>
+        <div class="score-team-col">
+          <h3 id="modalScoreTeamBName" style="color:var(--team-blue);">أحمد</h3>
+          <div class="score-digit" id="modalScoreB">0</div>
+        </div>
+      </div>
+
+      <div class="motm-gold-pill">
+        <span class="motm-star">⭐</span>
+        <div>
+          <span style="font-size:11px; color:var(--text-muted); display:block;">رجل المباراة (Man of the Match):</span>
+          <strong id="motmName">اسم اللاعب</strong>
+        </div>
+      </div>
+
+      <!-- تبويبات تقرير المباراة vs التحليل والخرائط الحرارية -->
+      <div class="match-tabs-bar">
+        <button id="tabMatchEvents" class="match-tab-btn">⚽ أهداف وأحداث المباراة</button>
+        <button id="tabMatchAnalytics" class="match-tab-btn">📊 التحليل الفني والخرائط الحرارية (xG)</button>
+      </div>
+
+      <!-- محتوى الأهداف والأحداث -->
+      <div id="matchEventsContent" class="hidden">
+        <div class="goals-feed-box">
+          <h4 style="color:var(--gold-fut); margin-bottom:10px;">⚽ أهداف المباراة وصناعها بالتفصيل</h4>
+          <div id="matchEventsList"></div>
+        </div>
+
+        <div class="ai-pundit-box">
+          <h4 style="color:var(--team-green); margin-bottom:6px;">🎙️ التحليل الفني والتعليق العربي (Gemini AI):</h4>
+          <p id="aiSummaryText"></p>
+        </div>
+      </div>
+
+      <!-- محتوى التحليل والخرائط الحرارية والـ xG -->
+      <div id="matchAnalyticsContent" class="hidden">
+        <div class="xg-analytics-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-weight:bold; color:var(--team-green);" id="xgTeamAName">فريق A</span>
+            <span style="font-size:12px; color:var(--gold-fut); font-weight:bold;">معدل الأهداف المتوقعة (xG)</span>
+            <span style="font-weight:bold; color:var(--team-blue);" id="xgTeamBName">فريق B</span>
+          </div>
+          <div class="xg-progress-bar">
+            <div id="xgBarA" class="xg-bar-fill-a" style="width:50%;"></div>
+            <div id="xgBarB" class="xg-bar-fill-b" style="width:50%;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-top:4px; font-family:var(--font-num); font-size:13px; font-weight:bold;">
+            <span id="xgValA" style="color:var(--team-green);">1.85 xG</span>
+            <span id="xgValB" style="color:var(--team-blue);">1.42 xG</span>
+          </div>
+        </div>
+
+        <!-- خريطة السيطرة والحرارة التكتيكية للملعب (Heatmap) -->
+        <div class="heatmap-container-box">
+          <div style="font-size:12px; font-weight:bold; color:var(--gold-fut); margin-bottom:8px; text-align:center;">
+            🔥 الخريطة الحرارية لمناطق السيطرة والهجوم (Pitch Heatmap)
+          </div>
+          <div class="pitch-heatmap-field">
+            <div class="heatmap-zone left-wing" id="heatLeftWing"><span>جناح أيسر</span><strong id="heatLeftVal">35%</strong></div>
+            <div class="heatmap-zone center" id="heatCenter"><span>العمق الهجومي</span><strong id="heatCenterVal">45%</strong></div>
+            <div class="heatmap-zone right-wing" id="heatRightWing"><span>جناح أيمن</span><strong id="heatRightVal">20%</strong></div>
+          </div>
+        </div>
+
+        <!-- تقييمات اللاعبين الفردية -->
+        <div class="player-ratings-summary-box">
+          <h4 style="color:var(--gold-fut); margin-bottom:8px; font-size:13px;">⭐ تقييمات اللاعبين الفردية في المباراة (من 10):</h4>
+          <div id="playerRatingsGrid" class="ratings-mini-grid"></div>
+        </div>
+      </div>
+
+      <!-- زر ركلات الترجيح إذا كانت المباراة تعادل -->
+      <button id="btnLaunchShootout" class="btn-gavel-submit hidden" style="width:100%; margin-top:10px; background:linear-gradient(135deg, #7a1020, #400810); border-color:#ff4d6d; font-size:16px;">🥅 خوض ركلات الترجيح الحاسمة الآن!</button>
+
+      <!-- أزرار ختام المباراة وإعادة اللعب بموافقة الاثنين -->
+      <div style="display:flex; gap:10px; margin-top:16px;">
+        <button id="btnRequestRematch" class="btn-gavel-submit" style="flex:2; padding:14px; font-size:16px;">🔄 طلب جولة جديدة (بموافقة الطرفين)</button>
+        <button id="btnCloseMatchModal" style="flex:1; background:#11202e; color:var(--text-muted); border:1px solid #1c3d59; border-radius:12px; font-weight:bold; cursor:pointer;">🏠 القائمة</button>
+      </div>
+      <div id="rematchStatusHint" style="font-size:12px; color:var(--gold-fut); margin-top:8px; display:none;">⏳ في انتظار موافقة المنافس...</div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة ركلات الترجيح التفاعلية الحماسية (Penalty Shootout Modal) ==================== -->
+  <div id="penaltyModal" class="setup-overlay-modal hidden" style="z-index:1150;">
+    <div class="setup-dialog-box penalty-arena-box" style="max-width:700px; width:95%;">
+      <div class="stars-row">★ ★ ★</div>
+      <h2 style="color:var(--gold-fut); margin-bottom:4px;">🥅 ركلات الترجيح الحاسمة!</h2>
+      <p id="penaltySubtitle" style="color:var(--text-muted); font-size:13px; margin-bottom:12px;">اختر زاوية وقوة التسديد لحسم اللقب والتأهل!</p>
+
+      <!-- لوحة نتيجة الركلات -->
+      <div class="penalty-scoreboard-row">
+        <div class="penalty-team-track">
+          <strong id="penTeamNameA" style="color:var(--team-green); font-size:16px;">محمد</strong>
+          <div class="pen-indicators" id="penIndicatorsA"></div>
+        </div>
+        <div class="pen-vs-score"><span id="penScoreA">0</span> - <span id="penScoreB">0</span></div>
+        <div class="penalty-team-track">
+          <strong id="penTeamNameB" style="color:var(--team-blue); font-size:16px;">أحمد</strong>
+          <div class="pen-indicators" id="penIndicatorsB"></div>
+        </div>
+      </div>
+
+      <!-- ساحة المرمى التفاعلية 2D -->
+      <div class="penalty-goal-stage" id="penaltyGoalStage">
+        <div class="goal-posts-frame">
+          <div class="goal-net-pattern"></div>
+          <!-- الحارس -->
+          <div class="goal-keeper-character" id="goalKeeper">
+            <div class="keeper-gloves">🧤</div>
+            <div class="keeper-body">👕</div>
+          </div>
+          <!-- أزرار مناطق التسديد الخمسة -->
+          <div class="shooting-target-grid">
+            <button class="btn-shoot-target" data-target="TL" title="أعلى اليسار">↖️ زاوية 90</button>
+            <button class="btn-shoot-target panenka" data-target="C" title="بانينكا ساقطة">🎯 بانينكا</button>
+            <button class="btn-shoot-target" data-target="TR" title="أعلى اليمين">↗️ زاوية 90</button>
+            <button class="btn-shoot-target" data-target="BL" title="أسفل اليسار">↙️ أرضية يسار</button>
+            <div style="visibility:hidden;"></div>
+            <button class="btn-shoot-target" data-target="BR" title="أسفل اليمين">↘️ أرضية يمين</button>
+          </div>
+        </div>
+        <!-- الكرة -->
+        <div class="penalty-ball" id="penaltyBall">⚽</div>
+      </div>
+
+      <!-- تعليمات وحالة الركلة -->
+      <div id="penaltyStatusMsg" style="margin-top:14px; font-weight:bold; font-size:15px; color:#fff; text-align:center;">👉 دورك للتسديد! اختر إحدى زوايا المرمى أعلاه.</div>
+      <div style="display:flex; justify-content:center; margin-top:12px;">
+        <button id="btnClosePenaltyModal" class="btn-gavel-submit hidden" style="padding:10px 24px;">🏆 العودة لتقرير المباراة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة المؤتمر الصحفي وحرب التصريحات (Press Conference Modal) ==================== -->
+  <div id="pressConferenceModal" class="setup-overlay-modal hidden" style="z-index:1120;">
+    <div class="setup-dialog-box press-conf-box" style="max-width:650px; width:95%;">
+      <div class="stars-row">★ ★ ★</div>
+      <div class="press-live-badge">🔴 LIVE · المؤتمر الصحفي الرسمي قبل القمة</div>
+      <h2 style="color:var(--gold-fut); margin-top:6px;">🎙️ تصريحات المدربين وغرفة الملابس</h2>
+      <p style="color:var(--text-muted); font-size:13px; margin-bottom:16px;">اختر نبرة تصريحك الصحفي لتوجيه رسالة للمنافس ومنح فريقك دفعة معنوية تكتيكية!</p>
+
+      <div class="press-podium-deck">
+        <div class="press-question-box">
+          <span class="journalist-icon">📰 سكاي سبورتس:</span>
+          <p style="font-size:14px; color:#fff; font-weight:bold; margin-top:4px;">"كابتن، كيف تخطط لمواجهة خصمك العنيد في هذه الموقعة الحاسمة؟"</p>
+        </div>
+
+        <div class="press-options-list">
+          <button class="btn-press-statement aggressive" data-buff="attack">
+            <span class="stmt-icon">💥</span>
+            <div>
+              <strong>"سنلتهمهم هجومياً ولن نترك لهم فرصة للتنفس!"</strong>
+              <small style="display:block; color:#ffb3b3;">(تعزيز هجومي كاسح: +15% قوة إنهاء وتسديد للمهاجمين)</small>
+            </div>
+          </button>
+
+          <button class="btn-press-statement tactical" data-buff="midfield">
+            <span class="stmt-icon">🧠</span>
+            <div>
+              <strong>"لدينا التفوق التكتيكي الكامل وسنسيطر على نسق المباراة."</strong>
+              <small style="display:block; color:#b3e6ff;">(تعزيز خط الوسط والاستحواذ: +8 باور كيمياء وتمرير)</small>
+            </div>
+          </button>
+
+          <button class="btn-press-statement defensive" data-buff="defense">
+            <span class="stmt-icon">🛡️</span>
+            <div>
+              <strong>"نحترم الخصم تماماً، ودفاعنا المنظم سيكون سداً منيعاً."</strong>
+              <small style="display:block; color:#b3ffb3;">(تعزيز دفاعي حديدي: +10% تصديات وقطع كرات للحارس والدفاع)</small>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة طلب وإقرار الجولة الجديدة للمنافس (Rematch Consent Modal) ==================== -->
+  <div id="rematchConsentDialog" class="setup-overlay-modal hidden" style="z-index:1100;">
+    <div class="setup-dialog-box" style="max-width:450px;">
+      <div style="font-size:36px; margin-bottom:8px;">⚔️</div>
+      <h3 style="color:var(--gold-fut); margin-bottom:8px;">طلب جولة جديدة!</h3>
+      <p id="rematchPromptText" style="color:var(--text-muted); font-size:14px; margin-bottom:18px;">المنافس يطلب إعادة المزاد وخوض قمة جديدة معك، هل توافق؟</p>
+      <div style="display:flex; gap:10px;">
+        <button id="btnAcceptRematch" class="btn-gavel-submit" style="flex:1; padding:12px;">✅ نعم، أوافق!</button>
+        <button id="btnDeclineRematch" style="flex:1; background:#290a12; color:#ff8099; border:1px solid #591624; border-radius:12px; font-weight:bold; cursor:pointer; padding:12px;">❌ رفض</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة مخطط ومباريات البطولة والكأس (Tournament Modal) ==================== -->
+  <div id="tournamentModal" class="setup-overlay-modal hidden" style="z-index:1050;">
+    <div class="setup-dialog-box" style="max-width:900px; width:95%; max-height:90vh; overflow-y:auto;">
+      <div class="stars-row">★ ★ ★</div>
+      <h2 id="tourneyModalTitle" style="color:var(--gold-fut);">🏆 بطولة كأس أساطير العالم</h2>
+      <p id="tourneyModalSubtitle" style="color:var(--text-muted); font-size:13px; margin-top:2px;">جدول ومخطط المباريات الإقصائية</p>
+
+      <!-- شجرة مباريات البطولة (Bracket Tree Container) -->
+      <div id="tournamentBracketView" class="tournament-bracket-tree"></div>
+
+      <!-- بانر المباراة القادمة أو التتويج -->
+      <div id="tourneyNextMatchBanner" class="tourney-match-callout">
+        <h4 id="tourneyNextMatchTitle" style="color:var(--team-green); margin-bottom:6px;">⚽ المباراة القادمة</h4>
+        <p id="tourneyNextMatchDesc" style="color:var(--text-muted); font-size:12px; margin-bottom:12px;">انقر للبدء وخوض المزاد والمباراة</p>
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+          <button id="btnPlayTourneyMatch" class="btn-gavel-submit" style="padding:12px 28px; font-size:16px;">⚔️ خوض المباراة الآن</button>
+          <button id="btnSimulateTourneyMatch" style="background:#13293d; color:#fff; border:1px solid #234b6e; border-radius:12px; padding:12px 20px; font-weight:bold; cursor:pointer;">⚡ محاكاة سريعة</button>
+          <button id="btnExitTournament" style="background:#111b24; color:var(--text-muted); border:1px solid #1a2f40; border-radius:12px; padding:12px 18px; cursor:pointer;">🏠 خروج</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div>ℹ️ مزاد أساطير الكرة · EA Sports FC 25 Engine Edition</div>
+    <div>⚽ صمم تشكيلة الأحلام وانطلق نحو المجد التكتيكي!</div>
+    <div id="btnHistoryFooter" style="cursor:pointer; color:var(--gold-fut);">📑 سجل الصفقات</div>
+  </footer>
+
+  <script src="/app.js?v=7" type="module"></script>
+</body>
+</html>

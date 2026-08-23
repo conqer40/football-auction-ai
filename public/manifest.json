@@ -1,0 +1,19 @@
+{
+  "name":"مزاد الأساطير AI",
+  "short_name":"مزاد الأساطير",
+  "id":"/",
+  "start_url":"/",
+  "scope":"/",
+  "display":"standalone",
+  "display_override":["window-controls-overlay","standalone"],
+  "orientation":"portrait-primary",
+  "background_color":"#050a07",
+  "theme_color":"#07130d",
+  "lang":"ar",
+  "dir":"rtl",
+  "categories":["games","sports"],
+  "icons":[
+    {"src":"/icons/icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"/icons/icon-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}
